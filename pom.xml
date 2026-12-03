@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Build aggregator only. It builds the shared core and the example team projects
+  together. The examples do not inherit from this file: like real team projects,
+  they depend on a pinned version of the core and declare their own tooling.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example.qe</groupId>
+    <artifactId>shared-test-core-build</artifactId>
+    <version>1.1.0</version>
+    <packaging>pom</packaging>
+    <name>Shared Test Core (build)</name>
+
+    <modules>
+        <module>core</module>
+        <module>examples/api-project</module>
+    </modules>
+
+    <profiles>
+        <!-- The web example needs a local Chrome browser. CI enables it with -Pweb. -->
+        <profile>
+            <id>web</id>
+            <modules>
+                <module>examples/web-project</module>
+            </modules>
+        </profile>
+    </profiles>
+</project>

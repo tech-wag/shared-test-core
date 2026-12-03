@@ -1,0 +1,36 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      # Builds the core and both example projects. GitHub's Ubuntu runners include
+      # Chrome, so the web example (profile "web") runs here too.
+      - name: Build and test
+        run: mvn -B -Pweb verify
+        env:
+          STC_RUN_ID: ${{ github.run_id }}
+
+      - name: Upload Cucumber reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-reports
+          path: examples/*/target/cucumber-report.json
+          if-no-files-found: ignore
