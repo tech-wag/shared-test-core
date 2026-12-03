@@ -1,6 +1,7 @@
 # Shared Test Core
 
 [![Build](https://github.com/tech-wag/shared-test-core/actions/workflows/build.yml/badge.svg)](https://github.com/tech-wag/shared-test-core/actions/workflows/build.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24793266.svg)](https://doi.org/10.5281/zenodo.24793266)
 
 A small, clean-room sample of a **layered, plug-and-play test automation framework**: a versioned shared core that many teams depend on, and thin team-owned projects that take only the capabilities they need.
 
